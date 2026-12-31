@@ -43,6 +43,10 @@ button:hover{background:#000}
 #hear button:hover{background:#c32c1f}
 #hear button svg{display:block;margin:auto;width:16px}
 #hear .big{font-size:20px;line-height:1.3;margin:0 0 2px}
+#voices{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#voices button{background:var(--panel);border:1px solid var(--line);display:flex;gap:12px;align-items:center;text-align:left}
+#voices button:hover{background:#2b3033}
+#voices svg{width:14px;flex:none}
 #look{background:var(--panel)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 figure{margin:24px 0 0}
@@ -79,7 +83,7 @@ details{margin-top:14px}summary{cursor:pointer;min-height:32px}
   <h1>A race coach in your passenger seat</h1>
   <p>Outpace listens to your sim while you drive. He counts you down to your braking points, tells you what cost you time in the last corner, and helps you fix it on the next lap.</p>
   <a class="go" href="https://github.com/BPB-Racing/outpace/releases/latest/download/OutpaceSetup.exe">Download for Windows</a>
-  <p class="small">Free, for iRacing and RaceRoom. Version 0.13.0, 178 MB, Windows 10 or 11 (64-bit).</p>
+  <p class="small">Free, for iRacing and RaceRoom. Version 0.14.0, 178 MB, Windows 10 or 11 (64-bit).</p>
  </div>
  <div id="pic">
   <svg viewBox="-130 50 700 680" preserveAspectRatio="xMinYMid meet" role="img" aria-label="A corner from above. Across the road leading up to it are the marks 3, 2, 1 and now, one second apart.">
@@ -100,6 +104,9 @@ details{margin-top:14px}summary{cursor:pointer;min-height:32px}
  <h2>What he sounds like</h2>
  <p class="dim">These are his real lines. He picks the moment, so he talks on the straights and stays quiet in the corners.</p>
  <ul id="hear"></ul>
+ <h3 style="margin-top:36px">Pick his voice</h3>
+ <p class="dim">He comes with the original. The others are about 70 MB each, and download when you pick them.</p>
+ <div id="voices"></div>
 </div></section>
 
 <section class="band" id="look"><div class="in">
@@ -145,19 +152,19 @@ details{margin-top:14px}summary{cursor:pointer;min-height:32px}
  </div>
  <div>
   <h2>What's new</h2>
-  <p class="dim">Version 0.13.0, December 29, 2026</p>
-  <ul class="new"><li>New name: Right Seat is now called Outpace. Your laps and settings stay.</li></ul>
+  <p class="dim">Version 0.14.0, December 31, 2026</p>
+  <ul class="new"><li>Four more voices for the coach: easygoing, warm, upbeat and lively. Pick one under Coach and it downloads by itself.</li></ul>
  </div>
  <div>
   <h2>Your data</h2>
-  <p>Your driving, your laps and what you say to him stay on your PC. He only goes online to look up a track's turn numbers and to check for a new version. You can switch off both.</p>
+  <p>Your driving, your laps and what you say to him stay on your PC. He only goes online to look up a track's turn numbers, to check for a new version and to get another voice if you pick one. You can switch off the first two.</p>
  </div>
 </div></section>
 
 <footer class="band"><div class="in small dim">
  <p>Outpace is a hobby project by Bad Pirate Racing. It isn't made or endorsed by iRacing, RaceRoom or Garage 61. It only reads what the sims share with other programs.</p>
- <p>The coach is a computer-made voice, recorded with Supertonic 3 by Supertone Inc. He understands you with Moonshine by Moonshine AI. Turn numbers come from Lovely Track Data.</p>
- <details><summary>Check your download</summary><p>The SHA-256 of OutpaceSetup.exe is <code>0e7e0912301e4c1744762d5f2bebb6c7f4716ec0346bbe1cb9fcdef26402dec4</code></p></details>
+ <p>The coach's voices are computer-made. Original and Warm were recorded with Supertonic 3 by Supertone Inc. Easygoing, Upbeat and Lively were made with Chatterbox by Resemble AI, from recordings that volunteers donated to the public domain through Kyutai. He understands you with Moonshine by Moonshine AI. Turn numbers come from Lovely Track Data.</p>
+ <details><summary>Check your download</summary><p>The SHA-256 of OutpaceSetup.exe is <code>3c95ad26f4eda00059201e69347c5bbce5621a16e18690ba7aaf253199d5b60f</code></p></details>
 </div></footer>
 <script>
 {
@@ -169,6 +176,8 @@ const light=()=>{const t=voice.currentTime,on=!voice.paused&&!voice.ended&&voice
 const play=name=>{cancelAnimationFrame(frame);voice.src=name+'.mp3';voice.play().then(light,()=>{})};
 voice.onended=light;
 document.getElementById('hear').innerHTML=LINES.map(([n,t,w])=>`<li><button data-say="${n}" aria-label="Play">${PLAY}</button><div><p class="big">${t}</p><p class="dim small" style="margin:0">${w}</p></div></li>`).join('');
+document.getElementById('voices').innerHTML=[['original','Original'],['easygoing','Easygoing'],['warm','Warm'],['upbeat','Upbeat'],['lively','Lively']].map(([n,t])=>`<button data-voice="${n}" aria-label="Hear the ${t.toLowerCase()} voice">${PLAY}${t}</button>`).join('');
+document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>play('voice-'+b.dataset.voice));
 document.querySelectorAll('[data-say]').forEach(b=>{b.setAttribute('aria-label','Play: '+b.nextElementSibling.firstElementChild.textContent);b.onclick=()=>play(b.dataset.say)});
 document.getElementById('count').onclick=()=>play('countdown');
 }
